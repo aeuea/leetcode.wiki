@@ -1,9 +1,9 @@
 /** 本地启动优化 */
 /** 启动时选择不同的模块，启动不同的模块
  * 将不同的项目模块写在对象中，格式如下： {
- *  id: 'sub-purchase',
+ *  id: 'sub-module,
  *  name: '采购模块',
- *  entry: './client/next/Purchase/',
+ *  entry: 文件路径,
  * }
  * 使用inquirer工具创建和用户交互的命令行，用户选择模块后，将选择模块的id记录到环境变量BUILD_MODULE中，
  * 启动时，会从webpack的entry属性中找入口文件，会先从环境变量中将启动文件的入口地址找出来，然后拼接，
@@ -150,15 +150,15 @@ module.exports = (remoteModuleName, remoteUrl) => {
 // 2、webpack构建时，会隐式依赖package.json的name名，生成runtime时的chunk数组名，对于不同的模块一直生成一样的名字，会出现模块找不到的问题。
 // 解决方案：动态修改构建时package.json的name
 // 传入每个模块的名字，获取package.json文件，修改其name名，并将修改后的名字从新写入原路径
-const modifyPackageJsonName = (name) => {
+const modifyPackageName = (name) => {
   packageData.name = name;
-  const packageJsonPath = path.join(__dirname, '../package.json');
+  var packageJsonPath = path.join(__dirname, '../package.json');
   fs.rmSync(packageJsonPath);
   fs.writeFileSync(packageJsonPath, JSON.stringify(packageData));
   console.log("package.json name修改成功 =>", name);
 }
 
-module.exports = modifyPackageJsonName;
+module.exports = modifyPackageName;
 
 /** 模块联邦原理 */
 // 模块联邦是在浏览器运行时加载依赖的远程模块。其中主要是用到了get和init两个方法。
