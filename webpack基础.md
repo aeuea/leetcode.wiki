@@ -47,5 +47,5 @@
 线上环境：使用require即可，因为生产环境需要最优化的包，且生产环境构建不需要频繁执行。DLL包含整个包，可能导致包过大，也不会有代码分割、剪枝、图片压缩等的优化，所以生产环境不用
 
 ### webpack & webpack-cli
-webpack-cli用于解析命令和参数，找到对应的配置文件。处理完命令和参数后，调用webpack的compilor执行钩子函数等，对代码进行打包。webpack-cli不是必须有的，webpack可以通过node api直接执行。使用webpack-cli方便用命令启动
+webpack-cli用于解析命令和参数，找到对应的配置文件。处理完命令和参数后，调用webpack的compilor执行钩子函数等，对代码进行打包。webpack-cli不是必须有的，webpack可以通过node api直接执行。使用webpack-cli方便用命令启动，执行build时，会去找bin目录对应的文件。
 
